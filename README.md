@@ -1,11 +1,10 @@
-﻿# 게임 개발 기법 색인
+﻿# 게임 개발 참고서
 
-[기법 검색과 요청문 복사](찾아보기.html) · 2027-01-01 · 15개 문서 · 110개 항목
-
-문제에 맞는 문서 하나에서 `##` 제목만 검색하고 원하는 ID의 8줄만 읽으세요. 필요할 때 연관 항목 하나를 더 확인합니다. 적용 전에 엔진 버전, 기존 구현, 수정 권한과 목표 기기를 확인하세요.
+증상으로 찾는 게임 개발 기법 모음입니다. **[웹에서 검색하기](https://jungang11.github.io/gamedev-reference/)** · 2027-01-01 · 17개 문서 · 128개 항목. AI로 읽을 때는 문서 하나에서 `##` 제목만 찾고 원하는 ID의 8줄만 읽으세요.
 
 | 분야 | 문서와 검색어 | 문서와 검색어 |
 | --- | --- | --- |
+| 생존 제작 | [G01~10](공통/채집제작건설.md) 채집·가방·제작·건설·배고픔·낮밤 | [C01~08](공통/멀티플레이.md) 서버 권한·동기화·동시 줍기·재접속 |
 | 2D | [J01~06](2D/조작과카메라.md) 코요테 타임·점프 버퍼·카메라·패럴랙스 | [B01~10](2D/물리와충돌.md) 충돌·발판·경사·스프링·깊이 정렬 |
 | 픽셀 | [L01~05](픽셀/조명과노멀맵.md) 노멀맵·조명·반사광 | [P01~04](픽셀/도트와타일.md) 픽셀 퍼펙트·덩어리·팔레트·타일 |
 | 원화와 모델 | [D01~11](픽셀/스프라이트와동작.md) 발 미끄러짐·피벗·마스크·외곽선·2D 그림자 | [M01~04](3D/로우폴리.md) 로우폴리·LOD·베이킹 |
@@ -13,14 +12,14 @@
 | 캐릭터 | [A01~05](3D/천과애니메이션.md) 천·블렌딩·IK·루트 모션 | [K01~10](3D/캐릭터와카메라.md) 카메라·조준·보폭·리타기팅 |
 | 연출 | [F01~05](공통/전투와이펙트.md) 타격감·판정·흔들림·궤적 | [T01~10](공통/사운드.md) 공간음·차폐·더킹·발소리·동시 발음 |
 | 시스템 | [S01~06](공통/적AI와성능.md) 행동 트리·풀링·성능·저장 | [N01~10](공통/절차생성과길찾기.md) 시드·던전·WFC·경로·군중 회피 |
-| 화면과 대사 | [U01~10](공통/인터페이스와현지화.md) 패드·접근성·자막·현지화·글꼴 | 브라우저에서 [신규 71개](찾아보기.html#new) 보기 |
+| 화면과 대사 | [U01~10](공통/인터페이스와현지화.md) 패드·접근성·자막·현지화·글꼴 | [신규 항목만 보기](https://jungang11.github.io/gamedev-reference/#new) |
 
 ## 필요한 부분만 읽기
 
 예를 들어 발판에서 떨어진 뒤 반응이 늦으면 J01, 착지 직전 입력이 사라지면 J02를 사용합니다. 횃불에 반응하는 갑옷은 L01, 빛을 가리는 벽은 D11, 탄환의 벽 관통은 B02, 번역 후 잘리는 문장은 U09, 동굴 출구가 막히는 문제는 N04에서 시작합니다. 자동으로 전체 문서나 검색 화면의 HTML을 대화에 붙이지 않습니다.
 
 ```powershell
-$root = 'D:\게임개발_참고'
+$root = (Get-Location).Path   # 이 폴더에서 실행
 Get-Content -LiteralPath (Join-Path $root 'README.md') -Encoding UTF8 -TotalCount 16
 Select-String -LiteralPath (Join-Path $root '2D\물리와충돌.md') -Pattern '^## ' -Encoding UTF8 | ForEach-Object { $_.Line }
 Select-String -LiteralPath (Join-Path $root '픽셀\조명과노멀맵.md') -Pattern '^## L01 ' -Context 0,7 -Encoding UTF8
@@ -38,11 +37,11 @@ Get-ChildItem -LiteralPath $root -Directory | Get-ChildItem -File -Filter '*.md'
 
 | 처음 관찰한 증상 | 첫 검사 | 함께 확인할 항목 |
 | --- | --- | --- |
-| 절벽에서 점프가 가끔 빠진다 | [J01 접지 유예](찾아보기.html#J01) | [J02 미리 누른 입력](찾아보기.html#J02) · [B05 발판 속도](찾아보기.html#B05) |
-| 도트 조명이 걷는 동안 흔들린다 | [L03 보조 텍스처](찾아보기.html#L03) | [D04 피벗](찾아보기.html#D04) · [D06 아틀라스](찾아보기.html#D06) |
-| 걷기 중 공격하면 발이 미끄러진다 | [K05 상하체 혼합](찾아보기.html#K05) | [K08 보폭](찾아보기.html#K08) · [A04 발 접지](찾아보기.html#A04) |
-| 전투 중 대사를 놓친다 | [T05 더킹](찾아보기.html#T05) | [U07 자막](찾아보기.html#U07) · [T07 동시 재생](찾아보기.html#T07) |
-| 맵 생성이 가끔 실패한다 | [N01 시드](찾아보기.html#N01) | [N05 후보 모순](찾아보기.html#N05) · [N07 경로 검증](찾아보기.html#N07) |
+| 절벽에서 점프가 가끔 빠진다 | [J01 접지 유예](https://jungang11.github.io/gamedev-reference/#J01) | [J02 미리 누른 입력](https://jungang11.github.io/gamedev-reference/#J02) · [B05 발판 속도](https://jungang11.github.io/gamedev-reference/#B05) |
+| 도트 조명이 걷는 동안 흔들린다 | [L03 보조 텍스처](https://jungang11.github.io/gamedev-reference/#L03) | [D04 피벗](https://jungang11.github.io/gamedev-reference/#D04) · [D06 아틀라스](https://jungang11.github.io/gamedev-reference/#D06) |
+| 걷기 중 공격하면 발이 미끄러진다 | [K05 상하체 혼합](https://jungang11.github.io/gamedev-reference/#K05) | [K08 보폭](https://jungang11.github.io/gamedev-reference/#K08) · [A04 발 접지](https://jungang11.github.io/gamedev-reference/#A04) |
+| 전투 중 대사를 놓친다 | [T05 더킹](https://jungang11.github.io/gamedev-reference/#T05) | [U07 자막](https://jungang11.github.io/gamedev-reference/#U07) · [T07 동시 재생](https://jungang11.github.io/gamedev-reference/#T07) |
+| 맵 생성이 가끔 실패한다 | [N01 시드](https://jungang11.github.io/gamedev-reference/#N01) | [N05 후보 모순](https://jungang11.github.io/gamedev-reference/#N05) · [N07 경로 검증](https://jungang11.github.io/gamedev-reference/#N07) |
 
 ## AI에 적용할 때
 
@@ -54,22 +53,14 @@ Get-ChildItem -LiteralPath $root -Directory | Get-ChildItem -File -Filter '*.md'
 
 ## 추가와 유지
 
-기존 문서에 같은 형식으로 다음 ID를 추가합니다. 제목 한 줄, 빈 줄, 증상·원리·요청문·검증·근거·연관 여섯 줄을 유지합니다. 근거는 해당 기술을 직접 설명하는 링크로 연결합니다. 위 표와 항목 수를 고친 뒤 아래 명령으로 HTML의 내장 문서를 갱신합니다. 새 문서를 만들 때는 위 표에도 경로를 하나 추가합니다. PowerShell에서 대상 폴더를 확인하고 실행하세요.
+1. 기존 문서에 같은 형식으로 다음 ID를 추가합니다. 제목 한 줄, 빈 줄, 증상·원리·요청문·검증·근거·연관 여섯 줄입니다. 근거에는 해당 기술을 직접 설명하는 `https` 링크를 넣습니다.
+2. 새 문서를 만들면 위 표에 경로를 추가하고, 맨 위의 문서 수와 항목 수를 고칩니다.
+3. 아래 명령을 실행합니다. 형식 오류, 중복 ID, 없는 연관 항목을 찾아 주고 `찾아보기.html`을 갱신합니다.
 
 ```powershell
-$root = 'D:\게임개발_참고'
-$index = Join-Path $root 'README.md'
-$file = Join-Path $root '찾아보기.html'
-$docs = [ordered]@{}
-foreach ($m in [regex]::Matches([IO.File]::ReadAllText($index), '\]\(((?:2D|3D|픽셀|공통)/[^/()]+\.md)\)')) {
-    $name = $m.Groups[1].Value
-    $docs[$name] = [IO.File]::ReadAllText((Join-Path $root $name)).Replace([string][char]13, '')
-}
-if ($docs.Count -lt 15) { throw '색인 경로를 확인하세요.' }
-$payload = ($docs | ConvertTo-Json -Depth 4 -Compress).Replace('<', '\u003c')
-$html = [IO.File]::ReadAllText($file)
-$pattern = '(?s)(<script type="application/json" id="topics">).*?(</script>)'
-if ([regex]::Matches($html, $pattern).Count -ne 1) { throw '내장 문서 위치를 확인하세요.' }
-$updated = [regex]::Replace($html, $pattern, { param($m) $m.Groups[1].Value + $payload + $m.Groups[2].Value })
-[IO.File]::WriteAllText($file, $updated, (New-Object System.Text.UTF8Encoding($true)))
+python tools/build.py
 ```
+
+`main`에 올리면 GitHub Actions가 다시 검사하고 웹 페이지를 갱신합니다. 화면을 고칠 때는 `찾아보기.html`이 아니라 `tools/template.html`을 수정하세요. 인터넷이 없을 때는 `찾아보기.html`을 바로 열어도 검색됩니다.
+
+틀린 내용이나 추가할 기법은 [이슈](https://github.com/jungang11/gamedev-reference/issues)로 알려 주세요. 이 자료는 AI의 도움을 받아 정리했습니다. 적용하기 전에 근거 링크와 사용하는 엔진 버전을 확인하세요.

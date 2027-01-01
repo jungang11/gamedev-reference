@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>게임 개발 참고서 · 기법 찾기</title>
+<meta name="description" content="증상으로 찾는 게임 개발 기법 모음. 원리, AI 요청문, 검증 방법, 근거 링크를 함께 봅니다. Unreal · Unity · Godot">
+<meta property="og:type" content="website"><meta property="og:title" content="게임 개발 참고서"><meta property="og:description" content="증상으로 찾는 게임 개발 기법 모음. 원리, AI 요청문, 검증 방법, 근거 링크"><meta property="og:url" content="__SITE__">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#192b35;font:15px/1.68 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1270px;margin:auto;padding:32px 30px 48px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:white;border:1px solid #d9dedb;border-radius:8px;padding:7px 12px}button:hover{background:#e3eee8}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ed9044;outline-offset:2px}
+header,.line,.copyline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:2px solid #203944;padding-bottom:13px}
+.brand{display:flex;gap:12px;align-items:center;font-weight:700}.brand svg{width:31px;height:31px}.sub,small{font-size:13px;color:#516369}a{color:#096555;text-underline-offset:4px}
+h1{font-size:clamp(25px,3.5vw,36px);letter-spacing:-1.5px;margin:24px 0 12px;line-height:1.45}
+#search{width:100%;background:white;border:1px solid #abbcb8;border-radius:9px;padding:13px 17px;font-size:17px}nav{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 21px}nav button{font-size:13px;font-weight:600}nav [aria-pressed=true],#copy{background:#154c43;color:white;border-color:#154c43}#copy:hover{background:#20695b}
+.layout{display:grid;grid-template-columns:minmax(255px,30%) minmax(0,1fr);align-items:start;gap:20px}
+aside,article{background:white;border:1px solid #d9dfdc;border-radius:13px;min-width:0}aside{padding:14px 10px;position:sticky;top:10px}aside .line{padding:0 7px 10px;border-bottom:1px solid #dde2df}
+#results{max-height:min(65vh,750px);overflow:auto;padding:4px}#results button{display:block;text-align:left;width:100%;border:0;margin:3px 0;padding:11px 10px;font-weight:600}#results [aria-current=true]{background:#e0f3ea;color:#154c43;box-shadow:inset 3px 0 #147664}
+#results small{display:block;font-weight:normal;font-size:12px;padding-left:42px}.code{font:600 13px/1.6 Consolas,monospace;color:#276b60;display:inline-block;min-width:42px}
+article{padding:25px clamp(19px,3vw,34px) 30px}#path{font-size:13px;color:#276b60;font-weight:700}h2{font-size:clamp(23px,3vw,30px);margin:12px 0 0;letter-spacing:-1px;line-height:1.4}h3{margin:20px 0 4px;font-size:16px}p{margin:6px 0}
+#english{font:15px/1.65 Consolas,monospace;color:#57706a}#sym{background:#fdf4dc;border-left:3px solid #cd8622;padding:11px 15px;margin-top:20px;font-weight:600}
+.prompt{background:#eff6f3;border-radius:11px;padding:17px;margin:20px 0 10px}.copyline{margin-bottom:10px}#copy{font-size:14px;font-weight:700;padding:7px 15px}#context{border:1px solid #b4cdc3;border-radius:6px;padding:8px 10px;width:100%;font-size:14px}textarea{border:0;background:transparent;resize:vertical;line-height:1.72;width:100%;min-height:125px;padding:10px 0 0;display:block;overflow:auto}output{display:block;font-size:13px;color:#165d50;font-weight:600}#links,#related{display:flex;gap:10px 14px;flex-wrap:wrap;font-size:14px}#related button{font-size:13px}footer{margin-top:24px;border-top:1px solid #ccd6d2;padding-top:14px;font-size:13px;color:#516369}
+@media(max-width:765px){main{padding:15px 13px 30px}.layout{grid-template-columns:1fr;gap:12px}aside{position:static}#results{max-height:180px}nav{margin-bottom:13px}nav button{padding:6px 9px}h1{margin-top:18px}#search{font-size:15px}.line{gap:5px}article{padding:18px 16px}.prompt{padding:12px}.brand svg{width:24px;height:24px}header .sub{font-size:12px}}
+nav{align-items:center;gap:9px}nav select{font:inherit;font-size:14px;color:inherit;padding:8px 30px 8px 11px;border:1px solid #b7c4bf;border-radius:8px;background:white;max-width:100%}nav select:focus-visible{outline:3px solid #ed9044;outline-offset:2px}
+#scope{margin-left:auto}#fresh{color:#8a4718;background:#fff0cf;border-radius:5px;padding:4px 8px;font-size:12px;font-weight:700}#fresh[hidden]{display:none}
+#share{font-size:13px;padding:4px 10px}#intro{margin:-4px 0 14px;font-size:15px}#engines{margin-top:4px}
+@media(max-width:575px){nav select{flex:1;min-width:130px;padding:7px 4px}#scope{width:100%;margin:0}#results{max-height:155px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><path fill="#174c43" d="M0 0H14V14H0ZM18 0H32V14H18ZM0 18H14V32H0Z"/><path fill="#de8736" d="M18 18H32V32H18Z"/></svg>게임 개발 참고서</div><div class="sub"><span id="tot"></span> &nbsp;·&nbsp; __DATE__ 갱신 &nbsp;·&nbsp; <a id="home" href="README.md">문서 색인</a></div></header>
+<h1>어떤 문제를 해결하고 싶나요?</h1>
+<p class="sub" id="intro">겪고 있는 증상을 검색하면 원리, AI에 보낼 요청문, 확인 방법을 보여 줍니다.</p>
+<input type="search" id="search" placeholder="예) 인벤토리, 벽 관통, 자막 잘림, 멀티플레이" aria-label="증상·기법·영문명 검색" autocomplete="off">
+<nav id="nav" aria-label="기법 필터">
+<button id="all" type="button">전체</button><button id="newOnly" type="button" aria-pressed="false"></button>
+<select id="folder" aria-label="주제 선택"><option value="">모든 주제</option></select>
+<select id="engine" aria-label="엔진 선택"><option value="">모든 엔진</option><option>Unreal</option><option>Unity</option><option>Godot</option></select>
+<span id="scope" class="sub" aria-live="polite"></span>
+</nav>
+<div class="layout"><aside><div class="line"><strong id="count" aria-live="polite"></strong><small>항목을 선택하세요</small></div><div id="results"></div></aside>
+<article id="panel"><div class="line"><span><span id="path"></span> <span id="fresh" hidden>신규</span></span><span><button id="share" type="button">링크 복사</button> <a class="sub" id="source">주제 원문</a></span></div>
+<h2 id="ko"></h2><div id="english"></div><div class="sub" id="engines"></div><p id="sym"></p><h3>작동 원리</h3><p id="explain"></p>
+<div class="prompt"><div class="copyline"><strong>AI에 보낼 요청문</strong><button id="copy">요청문 복사</button></div>
+<input id="context" maxlength="160" aria-label="프로젝트 조건" placeholder="선택 사항 · 엔진 버전, 기기, 바꾸면 안 되는 부분" autocomplete="off">
+<textarea aria-label="복사할 요청문" id="preview" readonly spellcheck="false"></textarea><output id="notice" aria-live="polite"></output>
+<small>추가한 조건과 현재 요청문, 검증 기준만 복사합니다. 자동 전송은 없습니다.</small></div>
+<h3>검증 기준</h3><p id="test"></p><h3>함께 보면 좋은 기법</h3><div id="related"></div><h3>근거 자료</h3><div id="links"></div></article></div>
+<footer>비교를 위한 예시 수치입니다. 엔진 버전과 대상 기기에 맞춰 조정하세요. 검색과 복사는 오프라인에서 동작합니다. 출처를 선택하면 웹 브라우저가 열립니다.<br>AI의 도움을 받아 정리했습니다. 틀린 내용이나 추가할 기법은 <a href="__REPO__/issues" target="_blank" rel="noreferrer noopener">GitHub 이슈</a>로 알려 주세요.</footer>
+</main>
+<script type="application/json" id="topics">__DATA__</script>
+<script>
+'use strict';
+const SITE='__SITE__',REPO='__REPO__',NEW=new Set(__NEW__);
+const el=x=>document.getElementById(x), pages=JSON.parse(el('topics').textContent), cards=[];
+for(const [path,text] of Object.entries(pages)){
+ const doc=text.replace(/\r/g,'').split(/^## /m),cat=doc.shift().split('\n')[0].replace(/^# /,'');
+ for(const block of doc){
+  const [heading,...lines]=block.trim().split('\n');
+  const [,id,ko,en]=heading.match(/^(\w\d\d) · (.+?) \((.+)\)$/);
+  const [sym,explain,prompt,test,src,more]=lines.filter(x=>x.startsWith('- **')).map(x=>x.replace(/^- \*\*.+?\*\* /,''));
+  const refs=Array.from(src.matchAll(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g),m=>[m[1],m[2]]);
+  const rel=more.match(/[A-Z]\d\d(?=\])/g)||[];
+  const hay=[explain,prompt,...refs.flat()].join(' '),eng=[['Unreal',/unreal|epicgames|niagara/i],['Unity',/unity/i],['Godot',/godot/i]].filter(x=>x[1].test(hay)).map(x=>x[0]);
+  cards.push({id,path,cat,ko,en,sym,explain,prompt,test,refs,rel,eng});
+ }
+}
+const byId=x=>cards.find(c=>c.id===x),norm=x=>x.toLowerCase().replace(/노말/g,'노멀').replace(/도트|pixel art/g,'픽셀').replace(/클로스/g,'cloth').replace(/히트\s*스[톱탑]/g,'hitstop').replace(/점프\s*버퍼/g,'점프입력버퍼').replace(/카메라쉐이크/g,'화면흔들림').replace(/로우폴리|로폴/g,'lowpoly').replace(/[\s.·_/-]/g,'');
+const btn=(txt,onclick)=>{const n=document.createElement('button');n.textContent=txt;n.onclick=onclick;return n};
+const label=(parent,tag,txt,cl='')=>{const b=document.createElement(tag);b.textContent=txt;b.className=cl;parent.appendChild(b);return b};
+const fresh=c=>NEW.has(c.id),firstNew=(cards.find(fresh)||cards[0]).id;
+const web=/^https?:$/.test(location.protocol),doc=p=>web?REPO+'/blob/main/'+p.split('/').map(encodeURIComponent).join('/'):p;
+const usable=c=>!engine||!c.eng.length||c.eng.includes(engine);
+let engine='';
+let onlyNew=location.hash==='#new',active=byId(location.hash.slice(1))||byId(onlyNew?firstNew:'L01'),folder='',visible=[];
+const topics=Array.from(new Set(cards.map(c=>c.cat)));
+for(const cat of topics){const o=label(el('folder'),'option',cat);o.value=cat;}
+function changeScope(value){
+  onlyNew=value;folder='';engine='';el('search').value='';active=byId(value?firstNew:'L01');
+  try{history.replaceState(null,'',value?'#new':'#L01')}catch{}
+  draw();
+}
+el('all').onclick=()=>changeScope(false);
+el('newOnly').onclick=()=>changeScope(!onlyNew);
+el('folder').onchange=()=>{folder=el('folder').value;draw()};
+el('engine').onchange=()=>{engine=el('engine').value;draw()};
+el('home').href=web?REPO:'README.md';el('newOnly').textContent='신규 '+cards.filter(fresh).length+'개';
+el('tot').textContent=Object.keys(pages).length+'개 주제 · '+cards.length+'개 기법';
+function prepare(){
+ const extra=el('context').value.trim(),v=el('preview');
+ v.value=(extra?extra+'\n':'')+active.ko+' ('+active.en+') 기법을 검토해 줘. '+active.prompt+'\n검증도 포함해 줘. '+active.test;
+ el('notice').textContent='';v.style.height='auto';v.style.height=(v.scrollHeight+5)+'px';
+}
+function render(){
+ const c=active;
+ el('panel').hidden=!visible.length;
+ if(!visible.length)return;
+ for(const [k,text] of Object.entries({ko:c.ko,english:c.en,path:c.id+'   /   '+c.cat,sym:c.sym,explain:c.explain,test:c.test}))el(k).textContent=text;
+ el('fresh').hidden=!fresh(c);el('source').href=doc(c.path);el('engines').textContent=c.eng.length?'엔진 설명: '+c.eng.join(' · '):'엔진 공통';el('share').textContent='링크 복사';el('related').replaceChildren();el('links').replaceChildren();
+ for(const id of c.rel)el('related').append(btn(id+' · '+byId(id).ko,()=>go(id,true)));
+ for(const [text,url] of c.refs){const a=label(el('links'),'a',text);a.href=url;a.target='_blank';a.rel='noreferrer noopener'}
+ prepare();
+}
+function draw(){
+ const q=el('search').value.trim().split(/\s+/).map(norm).filter(Boolean);
+ el('results').replaceChildren();
+ el('all').setAttribute('aria-pressed',String(!folder&&!onlyNew&&!engine));
+ el('newOnly').setAttribute('aria-pressed',String(onlyNew));
+ el('folder').value=folder;el('engine').value=engine;
+ for(const opt of el('folder').options)opt.disabled=!!opt.value&&onlyNew&&!cards.some(c=>c.cat===opt.value&&fresh(c));
+ el('scope').textContent=(onlyNew?'신규 기법':'전체 기법')+' · '+(folder||'모든 주제')+(engine?' · '+engine+'와 엔진 공통':'');
+ const aliases={G01:'상호작용 줍기 선택 하이라이트',G02:'채집 나무 캐기 광석 리스폰 벌목 채광',G03:'인벤토리 아이템 데이터 내구도 scriptableobject',G04:'인벤토리 가방 스택 줍기 수량',G05:'크래프팅 제작 레시피 조합 작업대 복사 버그',G06:'건설 건축 짓기 설치 고스트 프리뷰',G07:'건설 건축 스냅 벽 바닥 그리드',G08:'쿼터뷰 탑다운 가림 투명 지붕 카메라 벽',G09:'배고픔 갈증 스태미나 허기 체력 생존',G10:'낮밤 밤낮 시간 하루 주기',C01:'멀티플레이 멀티 코옵 협동 서버 권한 rpc',C02:'멀티플레이 동기화 리플리케이션 replication 복제',C03:'멀티플레이 인벤토리 가방 동기화',C04:'멀티플레이 아이템 복사 중복 동시',C05:'멀티플레이 순간이동 러버밴딩 끌려감 렉 대시',C06:'멀티플레이 서버 부하 최적화',C07:'멀티플레이 중간 참가 난입 재접속',C08:'멀티플레이 렉 핑 지연 패킷 테스트',L01:'도트 조명 2d 라이팅 2d light 노멀맵 빛 유니티 URP',J01:'점프 씹힘 늦게 발판 끝',J02:'입력 예약 점프 버퍼',P01:'도트 떨림 픽셀 퍼펙트 흐림',A01:'망토 cloth 옷감 치마 천 물리',A04:'발 접지 무릎',S04:'퍼포먼스 최적화 프레임 드랍 드롭 프로파일러 성능',S06:'로드 세이브 저장 중복',F01:'히트스톱 타격감 경직 타격 정지',F03:'화면 흔들림 카메라 쉐이크',R01:'실사 금속 플라스틱 pbr',M01:'로우폴리 플랫 셰이딩',R03:'피부 밀랍 sss',M04:'베이크 베이킹',
+ B01:'프레임 떨림 보간 물리 틱',B02:'벽뚫기 벽뚫림 벽 뚫음 총알 벽 관통 투사체 빠른 물체 통과 터널링',B03:'점프 아래 통과 플랫폼',B04:'경사면 미끄러짐 내리막',B05:'움직이는 발판',B06:'타일 경계 걸림',B07:'대시 벽 관통 몸통 어깨',B10:'탑다운 나무 뒤 가려짐 ysort',
+ D01:'도트 애니메이션 잔상 발 미끄러짐',D04:'피봇 도트 피벗 흔들림',D05:'팔레트 스왑 색상교체',D06:'스프라이트 시트 번짐',D07:'선딜 후딜 준비동작',D08:'스쿼시 스트레치',D10:'피격 플래시 흰색 깜빡임',D11:'2d 그림자 캐릭터 스프라이트 그림자 라이트 그림자 투영 쉐도우 섀도우 그림자 빛샘',
+ V01:'삼면 투영 트라이플래너',V02:'패럴랙스 가상 깊이',V04:'데칼 얼룩 핏자국',V05:'라이트맵 빛샘',V09:'볼류메트릭 안개 빛기둥',K01:'3인칭 카메라 벽 뚫림 충돌',K03:'카메라 초점 심도 아웃포커싱',K07:'리타겟팅 리타기팅',K08:'발 미끄러짐 풋슬라이딩 발밀림',
+ U01:'게임패드 메뉴 이동 포커스',U02:'키 설정 키변경 키매핑 리바인딩',U03:'스틱 쏠림 드리프트',U04:'노치 세이프에리어',U06:'색약 색맹 색각 대비',U07:'자막 화자 캡션',U09:'번역 잘림 UI 대사 자막 잘림 현지화',U10:'자막 깨짐 한글 깨짐 글자 네모 폰트 누락 글리프',
+ T01:'거리 볼륨',T02:'입체 음향 HRTF',T03:'벽 너머 먹먹 차폐',T04:'에코 리버브',T05:'더킹 대사 묻힘 전투음 음성 안들림',T07:'효과음 끊김 소리 제한',T08:'발걸음 발소리 반복',T09:'싱크 동기화 사운드 지연',
+ N01:'랜덤 재현 시드',N03:'절차적 생성 절차 생성 PCG 랜덤 던전 로그라이크 방 생성',N04:'랜덤 동굴 생성 막힘',N05:'웨이브 펑션 콜랩스 타일 생성',N06:'포아송 나무 간격 배치',N07:'에이스타 길찾기 최단경로',N08:'플로우필드 다수 적 디펜스',N10:'군중 몰림 회피'};
+ const score=c=>q.includes(norm(c.id))?1000:q.reduce((sum,x)=>sum+(norm(aliases[c.id]||'').includes(x)?10:norm([c.id,c.ko,c.en].join(' ')).includes(x)?8:norm(c.sym).includes(x)?4:1),0);
+ visible=cards.filter(c=>(!onlyNew||fresh(c))&&(!folder||c.cat===folder)&&usable(c)&&q.every(w=>norm([aliases[c.id],c.id,c.path,c.cat,c.ko,c.en,c.sym,c.explain,c.prompt,c.test].join(' ')).includes(w))).sort((a,b)=>score(b)-score(a));
+ el('count').textContent=visible.length+'개 기법';
+ if(q.length&&visible.length)active=visible[0];
+ if(!visible.includes(active)&&visible.length)active=visible[0];
+ if(!visible.length){
+  label(el('results'),'p','일치하는 항목이 없습니다. 한두 단어로 줄여 보세요.');
+  el('results').append(btn('전체 보기',()=>go('L01',true)));
+ }
+ for(const c of visible){
+   const b=btn('',()=>go(c.id,false));b.dataset.id=c.id;
+   label(b,'span',c.id,'code');b.append(c.ko);label(b,'small',c.en);
+   b.setAttribute('aria-current',String(c.id===active.id));el('results').append(b);
+ }
+ render();
+ const b=el('results').querySelector('[aria-current=true]');
+ if(b)el('results').scrollTop=Math.max(0,b.getBoundingClientRect().top-el('results').getBoundingClientRect().top+el('results').scrollTop-el('results').clientHeight/3);
+}
+function go(id,reset){
+ active=byId(id)||byId('L01');
+ if(reset){onlyNew=false;folder='';engine='';el('search').value='';draw()}
+ else{
+   for(const b of el('results').querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.id===id));
+   render();
+ }
+ try{history.replaceState(null,'','#'+active.id)}catch{}
+ if(innerWidth<766)el('panel').scrollIntoView({block:'start'});
+}
+el('search').oninput=draw;
+el('share').onclick=async()=>{const u=SITE+'#'+active.id;try{await navigator.clipboard.writeText(u);el('share').textContent='복사했습니다'}catch{el('notice').textContent=u}};
+el('context').oninput=prepare;
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('preview').value);el('notice').textContent='검증 기준을 포함해 복사했습니다.'}
+ catch{el('preview').select();el('notice').textContent='선택한 문장을 Ctrl+C로 복사하세요.'}
+};
+addEventListener('hashchange',()=>location.hash==='#new'?changeScope(true):go(location.hash.slice(1),true));addEventListener('resize',()=>{if(visible.length)prepare()});draw();
+</script></body></html>
