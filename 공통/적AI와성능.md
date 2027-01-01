@@ -57,3 +57,21 @@
 - **검증** 저장 중 즉시 이동한 뒤 같은 슬롯을 세 번 불러온다. 보상 합계가 유지되고, 전환 실패 시 카메라와 조작이 복구되며 연속 입력이 중복 처리되지 않아야 한다.
 - **근거** [Epic 저장과 불러오기](https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine)
 - **연관** [J05](https://jungang11.github.io/gamedev-reference/#J05) · [S01](https://jungang11.github.io/gamedev-reference/#S01) · [G05](https://jungang11.github.io/gamedev-reference/#G05)
+
+## S07 · 적의 시야와 소리 감지 (AI Perception · Sight · Hearing)
+
+- **증상** 벽 뒤에 숨었는데 적이 알아채거나 시야 경계에서 추격과 포기를 반복한다
+- **원리** 거리만 재면 벽과 방향을 무시하게 된다. 처음 발견하는 거리보다 놓치는 거리를 넓게 두면 경계에서 덜 흔들리고, 마지막으로 본 위치를 기억하면 수색 행동을 만들 수 있다.
+- **요청문** Unreal AI Perception으로 시야와 청각을 나누어 설정해 줘. 놓치는 거리를 발견 거리보다 넓게 두고, 나무 베기 같은 행동은 소음 이벤트로 알려 줘. 발견·수색·포기 상태를 구분하고 감지 범위를 화면에 그려서 확인할 수 있게 해 줘.
+- **검증** 벽 뒤에 서기, 적의 등 뒤로 걷기, 시야 경계 오가기, 멀리서 나무 베기를 시험한다. 경계에서 상태가 떨리지 않고, 놓친 적은 마지막 위치를 살핀 뒤 돌아가야 한다.
+- **근거** [Epic AI 감지](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine) · [Epic 소음 이벤트](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/AI/Perception/ReportNoiseEvent) · [Epic 시야 설정](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/AIModule/UAISenseConfig_Sight?lang=en-US)
+- **연관** [S01](https://jungang11.github.io/gamedev-reference/#S01) · [S02](https://jungang11.github.io/gamedev-reference/#S02) · [T03](https://jungang11.github.io/gamedev-reference/#T03)
+
+## S08 · 적 출현 수와 위치 조절 (Spawn Budget · Spawn Director)
+
+- **증상** 밤이 길어질수록 적이 끝없이 쌓여 느려지거나 바로 눈앞에서 적이 생긴다
+- **원리** 일정 시간마다 무조건 만들면 처치 속도에 따라 수가 계속 늘어난다. 동시에 살아 있을 수 있는 수를 먼저 정하고 빈자리만 채운다. 위치는 거리·시야·이동 가능 여부를 통과한 곳만 쓴다.
+- **요청문** Unreal에서 동시에 살아 있는 적의 상한을 두고 빈자리가 있을 때만 생성해 줘. 모든 플레이어에게서 일정 거리 밖이고 보이지 않으며 걸어올 수 있는 위치만 고르고, 없으면 건너뛰어 줘. 아침이 됐을 때 남은 적의 처리도 정해 줘.
+- **검증** 적을 한 마리도 잡지 않고 밤을 세 번 보내며 수와 프레임 시간을 기록한다. 상한을 넘지 않고, 벽으로 둘러싼 집 안이나 화면 안에서 나타나지 않아야 한다. 두 명이 멀리 떨어진 경우도 본다.
+- **근거** [Epic 환경 쿼리](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-quick-start-in-unreal-engine) · [Epic EQS 검사 항목](https://dev.epicgames.com/documentation/en-us/unreal-engine/eqs-node-reference-tests-in-unreal-engine) · [Epic 게임플레이 타이머](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-timers-in-unreal-engine)
+- **연관** [G10](https://jungang11.github.io/gamedev-reference/#G10) · [S02](https://jungang11.github.io/gamedev-reference/#S02) · [S03](https://jungang11.github.io/gamedev-reference/#S03)

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://jungang11.github.io/gamedev-reference/"
 REPO = "https://github.com/jungang11/gamedev-reference"
 DATE = "2027. 1. 1."
-NEW = r"[GC]\d\d"  # '신규'로 표시할 ID. 새 묶음을 넣을 때 바꾼다.
+NEW = r"G1[1-3]|F06|S0[78]|E0[1-6]|V1[1-3]|M05|U1[1-4]"  # '신규'로 표시할 ID. 새 묶음을 넣을 때 바꾼다.
 LABELS = ["증상", "원리", "요청문", "검증", "근거", "연관"]
 
 
