@@ -54,15 +54,15 @@
 - **증상** 저장 직후 이동하면 진행도가 되돌아가거나 보상이 중복된다
 - **원리** 저장 요청 시점과 쓰기 완료 시점을 나눈다. 같은 기록을 다시 불러와도 값이 같도록 복원과 보상 지급을 분리하는 설계가 필요하다.
 - **요청문** Unreal에서 테스트 슬롯의 저장 완료·실패를 구분해 줘. 저장 직후 장면 전환과 연속 상호작용을 모의하고 가장 최근의 유효한 진행도와 지급 완료 정보를 대조해 줘. 실제 사용자 슬롯은 사용하지 마.
-- **검증** 저장 중 즉시 이동한 뒤 같은 슬롯을 세 번 불러온다. 보상 합계가 유지되고, 전환 실패 시 카메라와 조작이 복구되며 연속 입력이 중복 처리되지 않아야 한다.
+- **검증** 저장 중 즉시 이동한 뒤 같은 슬롯을 세 번 불러온다. 보상 합계가 유지되고, 저장에 실패하면 이전 저장이 남으며 연속 입력이 중복 처리되지 않아야 한다.
 - **근거** [Epic 저장과 불러오기](https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine)
-- **연관** [J05](https://jungang11.github.io/gamedev-reference/#J05) · [S01](https://jungang11.github.io/gamedev-reference/#S01) · [G05](https://jungang11.github.io/gamedev-reference/#G05)
+- **연관** [E04](https://jungang11.github.io/gamedev-reference/#E04) · [G05](https://jungang11.github.io/gamedev-reference/#G05)
 
 ## S07 · 적의 시야와 소리 감지 (AI Perception · Sight · Hearing)
 
 - **증상** 벽 뒤에 숨었는데 적이 알아채거나 시야 경계에서 추격과 포기를 반복한다
 - **원리** 거리만 재면 벽과 방향을 무시하게 된다. 처음 발견하는 거리보다 놓치는 거리를 넓게 두면 경계에서 덜 흔들리고, 마지막으로 본 위치를 기억하면 수색 행동을 만들 수 있다.
-- **요청문** Unreal AI Perception으로 시야와 청각을 나누어 설정해 줘. 놓치는 거리를 발견 거리보다 넓게 두고, 나무 베기 같은 행동은 소음 이벤트로 알려 줘. 발견·수색·포기 상태를 구분하고 감지 범위를 화면에 그려서 확인할 수 있게 해 줘.
+- **요청문** Unreal AI Perception으로 시야와 청각을 나누어 설정해 줘. 팀을 지정하지 않은 대상은 중립이니 두 감각 모두 Detect Neutrals를 켜 줘. 놓치는 거리를 발견 거리보다 넓게 두고, 나무 베기 같은 행동은 소음 이벤트로 알려 줘. 발견·수색·포기 상태를 구분하고 감지 범위를 화면에 그려서 확인할 수 있게 해 줘.
 - **검증** 벽 뒤에 서기, 적의 등 뒤로 걷기, 시야 경계 오가기, 멀리서 나무 베기를 시험한다. 경계에서 상태가 떨리지 않고, 놓친 적은 마지막 위치를 살핀 뒤 돌아가야 한다.
 - **근거** [Epic AI 감지](https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine) · [Epic 소음 이벤트](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/AI/Perception/ReportNoiseEvent) · [Epic 시야 설정](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/AIModule/UAISenseConfig_Sight?lang=en-US)
 - **연관** [S01](https://jungang11.github.io/gamedev-reference/#S01) · [S02](https://jungang11.github.io/gamedev-reference/#S02) · [T03](https://jungang11.github.io/gamedev-reference/#T03)

@@ -6,13 +6,14 @@
 """
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://jungang11.github.io/gamedev-reference/"
 REPO = "https://github.com/jungang11/gamedev-reference"
-DATE = "2027. 1. 1."
+DATE = "2027. 1. 2."
 NEW = r"G1[1-3]|F06|S0[78]|E0[1-6]|V1[1-3]|M05|U1[1-4]"  # '신규'로 표시할 ID. 새 묶음을 넣을 때 바꾼다.
 LABELS = ["증상", "원리", "요청문", "검증", "근거", "연관"]
 
@@ -67,6 +68,8 @@ def render(docs, ids):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     docs, ids, errors = load()
+    readme = read(ROOT / "README.md")
+    errors += [f"README에 없는 AI용 메모: {p.name}" for p in (ROOT / "AI").glob("*.md") if f"(AI/{p.name})" not in readme]
     if errors:
         print("\n".join(errors))
         return 1
@@ -80,6 +83,7 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         for name in ("index.html", "찾아보기.html"):
             (out / name).write_text(html, encoding="utf-8", newline="\n")
+        shutil.copytree(ROOT / "AI", out / "AI", dirs_exist_ok=True)
     else:
         page.write_text(html, encoding="utf-8", newline="\n")
     print(f"통과: {len(docs)}개 문서, {len(ids)}개 항목")
